@@ -1,4 +1,10 @@
 
+# Environment Secrets (Directive 4 - Zero-Hardcoding Hygiene)
+.env
+.env.local
+.env.*.local
+*.env
+
 # Playwright
 node_modules/
 /test-results/

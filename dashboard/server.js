@@ -4,6 +4,15 @@ import path from 'path';
 import url from 'url';
 import { spawn } from 'child_process';
 import os from 'os';
+import '../agents/env-loader.js';
+import {
+  QaOrchestratorAgent,
+  DefectRcaAgent,
+  SelfHealingAgent,
+  TestGeneratorAgent,
+  QualityGateAgent,
+  MODEL_FALLBACK_LADDER,
+} from '../agents/index.js';
 
 const PORT = parseInt(process.env.PORT || '4000', 10);
 const HOST = '127.0.0.1';
@@ -416,6 +425,117 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Failed to terminate execution', details: err.message }));
+    }
+    return;
+  }
+
+  // API 6: Get AI Agents Status (/api/agents/status)
+  if (method === 'GET' && pathname === '/api/agents/status') {
+    const hasApiKey = Boolean(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY);
+    const healingAgent = new SelfHealingAgent({ rootDir: ROOT_DIR });
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      success: true,
+      hasApiKey,
+      fallbackLadder: MODEL_FALLBACK_LADDER,
+      availablePages: healingAgent.getAvailablePages(),
+      agents: [
+        { id: 'orchestrator', name: 'QA Orchestrator', role: 'Multi-Agent Closed-Loop QA Lifecycle Coordination' },
+        { id: 'rca', name: 'Defect RCA & Diagnostics', role: 'Root Cause Analysis & JIRA Defect Ticket Generation' },
+        { id: 'heal', name: 'Self-Healing Locators', role: 'Selector Drift Repair & Playwright Candidate Ranking' },
+        { id: 'generate', name: 'Scenario Authoring', role: 'Natural Language to Production POM Spec Synthesis' },
+        { id: 'audit', name: 'Quality Gate & Release', role: 'SLA Threshold Auditing & Release Sign-Off Scoring' },
+      ],
+    }));
+    return;
+  }
+
+  // API 7: Defect RCA Agent (/api/agents/rca)
+  if (method === 'POST' && pathname === '/api/agents/rca') {
+    try {
+      const body = await parseJsonBody(req);
+      const data = body && typeof body === 'object' ? body : {};
+      const agent = new DefectRcaAgent({ rootDir: ROOT_DIR });
+      const result = await agent.analyze(data);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // API 8: Self-Healing Locator Agent (/api/agents/heal)
+  if (method === 'POST' && pathname === '/api/agents/heal') {
+    try {
+      const body = await parseJsonBody(req);
+      const data = body && typeof body === 'object' ? body : {};
+      const agent = new SelfHealingAgent({ rootDir: ROOT_DIR });
+      const result = await agent.heal(data);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // API 9: Synthetic Test Generator Agent (/api/agents/generate)
+  if (method === 'POST' && pathname === '/api/agents/generate') {
+    try {
+      const body = await parseJsonBody(req);
+      const data = body && typeof body === 'object' ? body : {};
+      const agent = new TestGeneratorAgent({ rootDir: ROOT_DIR });
+      const result = await agent.generate(data);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // API 10: Quality Gate & Release Readiness Agent (/api/agents/audit)
+  if (method === 'POST' && pathname === '/api/agents/audit') {
+    try {
+      const body = await parseJsonBody(req);
+      const data = body && typeof body === 'object' ? body : {};
+      const agent = new QualityGateAgent({ rootDir: ROOT_DIR });
+      const result = await agent.evaluate(data.metrics || null);
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
+    }
+    return;
+  }
+
+  // API 11: QA Orchestrator Agent (/api/agents/orchestrate)
+  if (method === 'POST' && pathname === '/api/agents/orchestrate') {
+    try {
+      const body = await parseJsonBody(req);
+      const data = body && typeof body === 'object' ? body : {};
+      const agent = new QaOrchestratorAgent({ rootDir: ROOT_DIR });
+      const action = data.action || 'route';
+      let result;
+      if (action === 'triage') {
+        result = await agent.triageAndHeal(data);
+      } else if (action === 'author') {
+        result = await agent.authorSpec(data);
+      } else if (action === 'signoff') {
+        result = await agent.generateReleaseSignoff(data);
+      } else {
+        result = await agent.routeAndExecute(data.query || data.task || 'status', data);
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(result));
+    } catch (err) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: err.message }));
     }
     return;
   }

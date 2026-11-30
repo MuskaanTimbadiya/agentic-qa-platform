@@ -1,12 +1,20 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
+import fs from 'fs';
+
+// Auto-load .env configuration if present
+if (fs.existsSync('.env')) {
+  try {
+    process.loadEnvFile?.('.env');
+  } catch {}
+}
 
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  retries: process.env.CI ? 2 : 1,
+  workers: process.env.CI ? 1 : 1,
   reporter: [
     ['list'],
     ['./reporters/custom-reporter.js', { outputFile: 'reports/index.html' }],

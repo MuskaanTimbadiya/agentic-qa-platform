@@ -6,9 +6,24 @@ test.describe.serial('API Tests', () => {
   const password = 'password123';
 
   test.beforeAll(async () => {
-    apiContext = await request.newContext({
-      baseURL: 'https://automationexercise.com/api/',
+    const rawContext = await request.newContext({
+      baseURL: process.env.BASE_URL || 'https://automationexercise.com/api/',
     });
+    const withRetry = (targetMethod) => async (url, options) => {
+      for (let i = 0; i < 4; i++) {
+        const res = await targetMethod(url, options);
+        if (res.status() !== 503) return res;
+        await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+      }
+      return targetMethod(url, options);
+    };
+    apiContext = {
+      get: withRetry(rawContext.get.bind(rawContext)),
+      post: withRetry(rawContext.post.bind(rawContext)),
+      put: withRetry(rawContext.put.bind(rawContext)),
+      delete: withRetry(rawContext.delete.bind(rawContext)),
+      dispose: rawContext.dispose.bind(rawContext),
+    };
   });
 
   test.afterAll(async () => {

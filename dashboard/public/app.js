@@ -781,4 +781,480 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
   loadScenarios();
   setupSSE();
+  initAgentHub();
 });
+
+/* ==========================================================================
+   AI AGENTS COMMAND CENTER CONTROLLER
+   ========================================================================== */
+
+function initAgentHub() {
+  const tabRunnerBtn = document.getElementById('tabRunnerBtn');
+  const tabAgentsBtn = document.getElementById('tabAgentsBtn');
+  const runnerView = document.getElementById('runnerView');
+  const agentsView = document.getElementById('agentsView');
+  const aiEngineStatus = document.getElementById('aiEngineStatus');
+
+  if (tabRunnerBtn && tabAgentsBtn && runnerView && agentsView) {
+    tabRunnerBtn.addEventListener('click', () => {
+      tabRunnerBtn.classList.add('active');
+      tabAgentsBtn.classList.remove('active');
+      runnerView.style.display = 'grid';
+      agentsView.style.display = 'none';
+    });
+
+    tabAgentsBtn.addEventListener('click', () => {
+      tabAgentsBtn.classList.add('active');
+      tabRunnerBtn.classList.remove('active');
+      runnerView.style.display = 'none';
+      agentsView.style.display = 'flex';
+      refreshAgentStatus();
+    });
+  }
+
+  // Load Agent Status & Pages
+  async function refreshAgentStatus() {
+    try {
+      const res = await fetch(`${API_BASE}/api/agents/status`);
+      const data = await res.json();
+      if (data.success) {
+        if (aiEngineStatus) {
+          aiEngineStatus.textContent = data.hasApiKey ? 'Engine: Gemini Cloud (Fallback Active)' : 'Engine: Offline Heuristic Ready';
+        }
+        const healPageSelect = document.getElementById('healPageSelect');
+        if (healPageSelect && Array.isArray(data.availablePages) && data.availablePages.length > 0) {
+          healPageSelect.innerHTML = data.availablePages
+            .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+            .join('');
+        }
+      }
+    } catch {
+      if (aiEngineStatus) aiEngineStatus.textContent = 'Engine: Offline Heuristic Ready';
+    }
+  }
+
+  // Agent 1: RCA
+  const rcaAutoExtractCheck = document.getElementById('rcaAutoExtractCheck');
+  const rcaCustomInputsGroup = document.getElementById('rcaCustomInputsGroup');
+  const runRcaBtn = document.getElementById('runRcaBtn');
+  const rcaOutputBox = document.getElementById('rcaOutputBox');
+  const rcaErrorInput = document.getElementById('rcaErrorInput');
+
+  if (rcaAutoExtractCheck && rcaCustomInputsGroup) {
+    rcaAutoExtractCheck.addEventListener('change', () => {
+      rcaCustomInputsGroup.style.display = rcaAutoExtractCheck.checked ? 'none' : 'flex';
+    });
+  }
+
+  if (runRcaBtn && rcaOutputBox) {
+    runRcaBtn.addEventListener('click', async () => {
+      runRcaBtn.disabled = true;
+      runRcaBtn.innerHTML = '<span>Diagnosing Failure...</span>';
+      rcaOutputBox.style.display = 'block';
+      rcaOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Analyzing failure logs and evaluating root cause...</div>';
+
+      try {
+        const payload = rcaAutoExtractCheck && rcaAutoExtractCheck.checked
+          ? {}
+          : { errorMessage: rcaErrorInput ? rcaErrorInput.value.trim() : '' };
+
+        const res = await fetch(`${API_BASE}/api/agents/rca`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (data.success && data.analysis) {
+          const a = data.analysis;
+          const catClass = a.defectCategory.includes('BUG') ? 'tag-bug' : (a.defectCategory.includes('TIMEOUT') ? 'tag-bug' : 'tag-drift');
+          const jiraJson = JSON.stringify(a.jiraTicket || {}, null, 2);
+
+          rcaOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag ${catClass}">${escapeHtml(a.defectCategory)}</span>
+              <span class="model-pill">Model: ${escapeHtml(data.modelUsed)} &bull; Confidence: ${a.confidenceScore}%</span>
+            </div>
+            <div>
+              <div class="output-section-title">Root Cause Summary</div>
+              <div style="font-size: 13px; color: var(--text-heading); font-weight: 600;">${escapeHtml(a.rootCauseSummary)}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Detailed Analysis</div>
+              <div style="font-size: 12px; color: var(--text-body); line-height: 1.4;">${escapeHtml(a.detailedTechnicalAnalysis)}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Actionable Remediation</div>
+              <div style="font-size: 12px; color: var(--status-pass); font-weight: 500;">${escapeHtml(a.actionableRemediation)}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Drafted JIRA Defect Ticket</div>
+              <pre class="output-code-block">${escapeHtml(jiraJson)}</pre>
+              <button class="btn-copy-code" id="copyJiraTicketBtn" style="margin-top: 8px;">Copy JIRA Ticket JSON</button>
+            </div>
+          `;
+
+          const copyBtn = document.getElementById('copyJiraTicketBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              navigator.clipboard.writeText(jiraJson).then(() => {
+                copyBtn.textContent = 'Copied to Clipboard!';
+                setTimeout(() => { copyBtn.textContent = 'Copy JIRA Ticket JSON'; }, 2000);
+              });
+            });
+          }
+        } else {
+          rcaOutputBox.innerHTML = `<div style="color: var(--status-fail);">Analysis failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        rcaOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach RCA agent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runRcaBtn.disabled = false;
+        runRcaBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span>Diagnose Failure & Draft JIRA</span>
+        `;
+      }
+    });
+  }
+
+  // Agent 2: Self-Healing
+  const runHealBtn = document.getElementById('runHealBtn');
+  const healSelectorInput = document.getElementById('healSelectorInput');
+  const healPageSelect = document.getElementById('healPageSelect');
+  const healOutputBox = document.getElementById('healOutputBox');
+
+  if (runHealBtn && healSelectorInput && healOutputBox) {
+    runHealBtn.addEventListener('click', async () => {
+      const brokenSelector = healSelectorInput.value.trim();
+      const pageName = healPageSelect ? healPageSelect.value : 'cart.json';
+
+      if (!brokenSelector) return;
+
+      runHealBtn.disabled = true;
+      runHealBtn.innerHTML = '<span>Healing Locator...</span>';
+      healOutputBox.style.display = 'block';
+      healOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Analyzing DOM structure and evaluating resilient locator candidates...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/heal`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ brokenSelector, pageName }),
+        });
+        const data = await res.json();
+
+        if (data.success && data.healingResult) {
+          const h = data.healingResult;
+          const candidatesHtml = (h.candidates || [])
+            .map(
+              (c) => `
+              <div class="candidate-item">
+                <div class="candidate-top">
+                  <span>Candidate #${c.rank} (${c.strategy})</span>
+                  <span style="color: var(--status-pass);">${c.confidenceScore}% Confidence</span>
+                </div>
+                <div class="candidate-syntax">${escapeHtml(c.playwrightSyntax)}</div>
+                <div class="candidate-rationale">${escapeHtml(c.rationale)}</div>
+              </div>`
+            )
+            .join('');
+
+          const patchJson = JSON.stringify(h.recommendedPatch || {}, null, 2);
+
+          healOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag tag-pass">Self-Healed</span>
+              <span class="model-pill">Model: ${escapeHtml(data.modelUsed)}</span>
+            </div>
+            <div>
+              <div class="output-section-title">Failure Reason</div>
+              <div style="font-size: 12px; color: var(--text-body);">${escapeHtml(h.failureReason)}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Resilient Healed Candidates</div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">${candidatesHtml}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Recommended Page JSON Patch</div>
+              <pre class="output-code-block">${escapeHtml(patchJson)}</pre>
+              <button class="btn-copy-code" id="copyPatchBtn" style="margin-top: 8px;">Copy JSON Patch</button>
+            </div>
+          `;
+
+          const copyBtn = document.getElementById('copyPatchBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              navigator.clipboard.writeText(patchJson).then(() => {
+                copyBtn.textContent = 'Copied Patch!';
+                setTimeout(() => { copyBtn.textContent = 'Copy JSON Patch'; }, 2000);
+              });
+            });
+          }
+        } else {
+          healOutputBox.innerHTML = `<div style="color: var(--status-fail);">Healing failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        healOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach Self-Healing agent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runHealBtn.disabled = false;
+        runHealBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <span>Generate Healed Candidates</span>
+        `;
+      }
+    });
+  }
+
+  // Agent 3: Scenario Generator
+  const runGenBtn = document.getElementById('runGenBtn');
+  const genPromptInput = document.getElementById('genPromptInput');
+  const genTitleInput = document.getElementById('genTitleInput');
+  const genSuiteSelect = document.getElementById('genSuiteSelect');
+  const genOutputBox = document.getElementById('genOutputBox');
+
+  if (runGenBtn && genPromptInput && genOutputBox) {
+    runGenBtn.addEventListener('click', async () => {
+      const prompt = genPromptInput.value.trim();
+      const suiteType = genSuiteSelect ? genSuiteSelect.value : 'e2e';
+      const scenarioTitle = genTitleInput && genTitleInput.value.trim() ? genTitleInput.value.trim() : 'Synthetic User Journey';
+
+      if (!prompt) return;
+
+      runGenBtn.disabled = true;
+      runGenBtn.innerHTML = '<span>Synthesizing Spec Code...</span>';
+      genOutputBox.style.display = 'block';
+      genOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Synthesizing Page Object Model test spec adhering to enterprise POM standards...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/generate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt, suiteType, scenarioTitle }),
+        });
+        const data = await res.json();
+
+        if (data.success && data.result) {
+          const r = data.result;
+          genOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag tag-pass">POM Spec Synthesized</span>
+              <span class="model-pill">Target: ${escapeHtml(r.suggestedFilePath)}</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">${escapeHtml(r.testCoverageSummary || '')}</div>
+            <pre class="output-code-block">${escapeHtml(r.generatedCode || '')}</pre>
+            <button class="btn-copy-code" id="copySpecCodeBtn">Copy Playwright Code</button>
+          `;
+
+          const copyBtn = document.getElementById('copySpecCodeBtn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              navigator.clipboard.writeText(r.generatedCode || '').then(() => {
+                copyBtn.textContent = 'Copied to Clipboard!';
+                setTimeout(() => { copyBtn.textContent = 'Copy Playwright Code'; }, 2000);
+              });
+            });
+          }
+        } else {
+          genOutputBox.innerHTML = `<div style="color: var(--status-fail);">Generation failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        genOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach Spec Generator agent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runGenBtn.disabled = false;
+        runGenBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          <span>Synthesize Playwright POM Spec</span>
+        `;
+      }
+    });
+  }
+
+  // Agent 0: QA Orchestrator
+  const runOrchestratorTriageBtn = document.getElementById('runOrchestratorTriageBtn');
+  const runOrchestratorSignoffBtn = document.getElementById('runOrchestratorSignoffBtn');
+  const orchestratorOutputBox = document.getElementById('orchestratorOutputBox');
+
+  if (runOrchestratorTriageBtn && orchestratorOutputBox) {
+    runOrchestratorTriageBtn.addEventListener('click', async () => {
+      runOrchestratorTriageBtn.disabled = true;
+      runOrchestratorTriageBtn.innerHTML = '<span>Orchestrating Subagents...</span>';
+      orchestratorOutputBox.style.display = 'block';
+      orchestratorOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Orchestrating Defect RCA and Self-Healing subagents...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/orchestrate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'triage',
+            testName: 'Place Order Flow',
+            errorMessage: 'Timeout 5000ms waiting for locator button.confirm-order',
+            failedLocator: 'button.confirm-order',
+            domSnippet: '<button class="btn btn-primary" data-test="submit-order">Place Order</button>',
+            pageName: 'login.json'
+          }),
+        });
+        const data = await res.json();
+
+        if (data.status === 'SUCCESS' && data.manifest) {
+          const m = data.manifest;
+          const rca = m.failureDiagnosis || {};
+          const heal = m.healing || {};
+          orchestratorOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag tag-pass">Orchestrator: Triage & Healed</span>
+              <span class="model-pill">Workflow: ${escapeHtml(m.workflow)}</span>
+            </div>
+            <div>
+              <div class="output-section-title">Defect RCA Diagnosis</div>
+              <div style="font-size: 13px; color: var(--text-heading); font-weight: 600;">Category: ${escapeHtml(rca.category || 'N/A')}</div>
+              <div style="font-size: 12px; color: var(--text-body); margin-top: 4px;">${escapeHtml(rca.rootCause || '')}</div>
+            </div>
+            <div style="margin-top: 8px;">
+              <div class="output-section-title">Self-Healing Status</div>
+              <div style="font-size: 12px; color: var(--status-pass);">Status: <strong>${escapeHtml(heal.status || 'N/A')}</strong> | Confidence: ${Math.round((heal.confidence || 0) * 100)}%</div>
+              <div style="font-size: 12px; color: var(--text-body); margin-top: 4px;">Recommended: <code>${escapeHtml(heal.bestLocator || 'N/A')}</code></div>
+            </div>
+          `;
+        } else {
+          orchestratorOutputBox.innerHTML = `<div style="color: var(--status-fail);">Orchestration failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        orchestratorOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach Orchestrator agent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runOrchestratorTriageBtn.disabled = false;
+        runOrchestratorTriageBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <span>Run Autonomous Triage & Healing Pipeline</span>
+        `;
+      }
+    });
+  }
+
+  if (runOrchestratorSignoffBtn && orchestratorOutputBox) {
+    runOrchestratorSignoffBtn.addEventListener('click', async () => {
+      runOrchestratorSignoffBtn.disabled = true;
+      runOrchestratorSignoffBtn.innerHTML = '<span>Auditing Quality Gate...</span>';
+      orchestratorOutputBox.style.display = 'block';
+      orchestratorOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Orchestrating Quality Gate subagent for release sign-off...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/orchestrate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'signoff',
+            total: 14,
+            passed: 14,
+            failed: 0,
+            durationMs: 11600
+          }),
+        });
+        const data = await res.json();
+
+        if (data.status === 'SUCCESS' && data.manifest) {
+          const m = data.manifest;
+          const audit = m.gateAudit || {};
+          const isPassed = audit.verdict === 'PASSED';
+          const badgeClass = isPassed ? 'tag-pass' : 'tag-bug';
+          orchestratorOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag ${badgeClass}">Release Verdict: ${escapeHtml(audit.verdict)}</span>
+              <span class="model-pill">Pass Rate: ${escapeHtml(audit.passRate)} &bull; Risk Score: ${audit.riskScore}</span>
+            </div>
+            <div>
+              <div class="output-section-title">Sign-Off Token</div>
+              <div style="font-size: 11px; font-family: monospace; color: var(--status-pass); background: var(--bg-card); padding: 6px; border-radius: 4px;">${escapeHtml(audit.signOffToken || 'N/A')}</div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">${escapeHtml(audit.summary || '')}</div>
+          `;
+        } else {
+          orchestratorOutputBox.innerHTML = `<div style="color: var(--status-fail);">Sign-off failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        orchestratorOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach Quality Gate subagent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runOrchestratorSignoffBtn.disabled = false;
+        runOrchestratorSignoffBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          <span>Execute Release Sign-Off Audit</span>
+        `;
+      }
+    });
+  }
+
+  // Agent 4: Quality Gate
+  const runAuditBtn = document.getElementById('runAuditBtn');
+  const auditOutputBox = document.getElementById('auditOutputBox');
+
+  if (runAuditBtn && auditOutputBox) {
+    runAuditBtn.addEventListener('click', async () => {
+      runAuditBtn.disabled = true;
+      runAuditBtn.innerHTML = '<span>Auditing Release SLAs...</span>';
+      auditOutputBox.style.display = 'block';
+      auditOutputBox.innerHTML = '<div style="color: var(--text-muted); font-size: 13px;">Extracting audit metrics and evaluating enterprise release criteria...</div>';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/agents/audit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        const data = await res.json();
+
+        if (data.success && data.evaluation) {
+          const ev = data.evaluation;
+          const m = data.metrics || {};
+          const isGo = ev.releaseDecision === 'GO';
+          const badgeClass = isGo ? 'tag-pass' : (ev.releaseDecision === 'CONDITIONAL_GO' ? 'tag-drift' : 'tag-bug');
+
+          const findingsHtml = (ev.criticalFindings || []).map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+          const actionsHtml = (ev.recommendedActionItems || []).map((a) => `<li>${escapeHtml(a)}</li>`).join('');
+
+          auditOutputBox.innerHTML = `
+            <div class="agent-output-header">
+              <span class="output-tag ${badgeClass}">VERDICT: ${escapeHtml(ev.releaseDecision)}</span>
+              <span class="model-pill">Risk Level: <strong>${escapeHtml(ev.riskLevel)}</strong> &bull; Pass Rate: ${m.passRate}%</span>
+            </div>
+            <div>
+              <div class="output-section-title">Executive Summary</div>
+              <div style="font-size: 13px; color: var(--text-heading); font-weight: 600;">${escapeHtml(ev.executiveSummary)}</div>
+            </div>
+            <div>
+              <div class="output-section-title">Audit Metrics & SLA Checklist</div>
+              <div style="font-size: 12px; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <span>Total Executed: <strong>${m.totalTests}</strong></span>
+                <span>Pass Rate: <strong>${m.passRate}%</strong> (${ev.slaCompliance?.passRateMet ? '✓ Met' : '✗ Failed'})</span>
+                <span>Execution Time: <strong>${m.totalTimeSec}s</strong></span>
+                <span>Zero Defect SLA: <strong>${ev.slaCompliance?.zeroDefectMet ? '✓ Met' : '✗ Failed'}</strong></span>
+              </div>
+            </div>
+            <div>
+              <div class="output-section-title">Key Findings</div>
+              <ul style="font-size: 12px; color: var(--text-body); margin: 0; padding-left: 18px; line-height: 1.5;">${findingsHtml}</ul>
+            </div>
+            <div>
+              <div class="output-section-title">Action Items</div>
+              <ul style="font-size: 12px; color: var(--status-pass); margin: 0; padding-left: 18px; line-height: 1.5;">${actionsHtml}</ul>
+            </div>
+            <div style="font-size: 12px; color: var(--text-dim); border-top: 1px solid var(--border-subtle); padding-top: 8px;">
+              <strong>Formal Sign-Off Comment:</strong> ${escapeHtml(ev.deploymentSignOffNotes || '')}
+            </div>
+          `;
+        } else {
+          auditOutputBox.innerHTML = `<div style="color: var(--status-fail);">Evaluation failed: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+        }
+      } catch (err) {
+        auditOutputBox.innerHTML = `<div style="color: var(--status-fail);">Failed to reach Quality Gate agent: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        runAuditBtn.disabled = false;
+        runAuditBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          <span>Evaluate Live Audit Report & Sign-Off</span>
+        `;
+      }
+    });
+  }
+}
+

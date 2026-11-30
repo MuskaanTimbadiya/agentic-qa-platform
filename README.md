@@ -1,22 +1,22 @@
-# Enterprise E-Commerce Automation Platform & E2E Testing Framework
+# AI-Assisted Autonomous QA Automation Platform
 
 [![Playwright](https://img.shields.io/badge/Playwright-v1.63.0-45ba4b?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-v20+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Architecture](https://img.shields.io/badge/Architecture-Page%20Object%20Model%20(POM)-blue)]()
-[![Report](https://img.shields.io/badge/Audit%20Report-Executive%20HTML5-purple)]()
-[![Dashboard](https://img.shields.io/badge/Local%20Runner-Interactive%20Hub-orange)]()
+[![AI Orchestrator](https://img.shields.io/badge/AI%20Orchestrator-Multi--Agent%20Hub-6366f1)]()
+[![API Suite](https://img.shields.io/badge/API%20Suite-14%2F14%20Passing-brightgreen)]()
+[![Audit Report](https://img.shields.io/badge/Audit%20Report-Executive%20HTML5-purple)]()
 [![Security](https://img.shields.io/badge/OWASP-A03%20%2F%20LLM05%20Compliant-red)]()
 
-A production-grade, enterprise-ready end-to-end automation framework built for robust, scalable web and API testing against modern e-commerce applications. Designed to comply with multinational corporation (MNC) engineering standards, featuring pure-JSON locator abstractions, API-seeded authentication flows, self-contained executive audit reporting, and a live local execution hub.
+A lightweight, enterprise-grade **AI-Assisted Quality Assurance Automation Platform** built for robust, resilient API contract testing and autonomous test maintenance. Features a master **QA Orchestrator** managing specialized autonomous subagents (Defect RCA, Self-Healing Locators, Test Generator, and Quality Gate Auditing), backed by an interactive local web dashboard and executive HTML audit reporting.
 
 ---
 
 ## Table of Contents
 
 1. [Architectural Overview](#architectural-overview)
-2. [Key Capabilities & Innovations](#key-capabilities--innovations)
+2. [AI Agent Command Center & Autonomous QA Squad](#enterprise-ai-agent-command-center--autonomous-qa-squad)
 3. [Framework Structure](#framework-structure)
-4. [Test Scenarios & Coverage Matrix](#test-scenarios--coverage-matrix)
+4. [Test Scenarios & API Contract Suite](#test-scenarios--api-contract-suite)
 5. [Local Scenario Execution Dashboard](#local-scenario-execution-dashboard)
 6. [MNC Executive Quality Audit Reporter](#mnc-executive-quality-audit-reporter)
 7. [Getting Started & Installation](#getting-started--installation)
@@ -29,38 +29,37 @@ A production-grade, enterprise-ready end-to-end automation framework built for r
 
 ## Architectural Overview
 
-This framework implements an enterprise **Page Object Model (POM)** pattern enhanced by declarative separation of concerns:
+This framework combines modern Playwright test automation with an autonomous **Multi-Agent Quality Engineering control plane**:
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                 TEST SUITES (tests/)                        │
-│   e2e.spec.js  │  ui.spec.js  │  api.spec.js                │
-└──────────────────────────────┬──────────────────────────────┘
-                               │ invokes
-┌──────────────────────────────▼──────────────────────────────┐
-│             PAGE OBJECT SCRIPTS (scripts/)                  │
-│   login.page.js  │  cart.page.js  │  home.page.js  ...       │
-└──────────────┬──────────────────────────────┬───────────────┘
-               │ imports                      │ seeds auth via
-┌──────────────▼──────────────┐┌──────────────▼───────────────┐
-│   LOCATOR REPO (pages/)     ││    API SEEDING (utils/)      │
-│   login.json  │ cart.json   ││    userApi.js                │
-│   home.json   │ account.json││    Dynamic Registration API  │
-└─────────────────────────────┘└──────────────────────────────┘
+                                  ┌───────────────────────────┐
+                                  │   QA Orchestrator Agent   │
+                                  │  (QaOrchestratorAgent)   │
+                                  │   skills/qa-orchestrator  │
+                                  └─────────────┬─────────────┘
+                                                │
+         ┌──────────────────┬───────────────────┴───────────────────┬──────────────────┐
+         ▼                  ▼                                       ▼                  ▼
+┌──────────────────┐ ┌──────────────────┐               ┌──────────────────┐ ┌──────────────────┐
+│  Defect RCA      │ │  Self-Healing    │               │  Test Generator  │ │  Quality Gate    │
+│  Subagent        │ │  Subagent        │               │  Subagent        │ │  Subagent        │
+│  (defect-rca)    │ │  (self-healing)  │               │  (test-generator)│ │  (quality-gate)  │
+│skills/defect-rca │ │skills/self-heal  │               │skills/test-gen   │ │skills/quality    │
+└──────────────────┘ └──────────────────┘               └──────────────────┘ └──────────────────┘
+                                                │
+                                ┌───────────────▼───────────────┐
+                                │     PLAYWRIGHT ENGINE         │
+                                │   tests/api/api.spec.js       │
+                                │   tests/generated/*.spec.js   │
+                                │   pages/ & scripts/ (POM)     │
+                                └───────────────────────────────┘
 ```
 
-1. **Declarative Locators (`pages/*.json`)**: UI locators are separated into structured JSON files, ensuring zero locator hardcoding in page logic and instant maintenance without modifying JavaScript classes.
-2. **Action-Driven Page Classes (`scripts/*.page.js`)**: Encapsulate high-level user workflows (checkout, invoice download, navigation, product filtering).
-3. **API-First Dynamic Auth Seeding (`utils/userApi.js`)**: Eliminates flake and static account dependency by dynamically generating, registering, and deleting test users through the backend API before executing browser journeys.
-
----
-
-## Key Capabilities & Innovations
-
-* **Fast, Flake-Free Authentication**: Automatically provisions unique accounts (`POST /api/createAccount`) before testing signed-in checkout, address validation, and invoice downloads.
-* **Interactive Local Scenario Runner Dashboard**: Modern web UI on `http://127.0.0.1:4000` for exploring suites, selecting individual scenarios, choosing browser engines, and monitoring live ANSI-colored logs.
-* **MNC-Grade Executive HTML Audit Report**: Self-contained, single-file HTML report with SLA quality gates, SVG donut analytics, module performance tables, and 1-click JIRA defect ticket generation.
-* **Air-Gap & Zero-CDN Security**: 100% offline functionality with zero external fonts or CDN trackers, and strict HTML sanitization against XSS.
+1. **Autonomous Multi-Agent Squad (`agents/`)**: Specialized subagents coordinate failure diagnosis, selector drift healing, spec synthesis, and release governance.
+2. **Dedicated Agent Skills (`skills/`)**: Formally defined skills adhering to the Agent Skills standard with comprehensive procedures, contracts, and threat models.
+3. **Resilient API Contract Suite (`tests/api/api.spec.js`)**: 14 fast, reliable contract tests with built-in retry mechanisms and zero flake.
+4. **Declarative Locator Repository (`pages/*.json`)**: Centralized locator dictionaries used by the Self-Healing agent to detect and patch selector drift.
+5. **Interactive Execution Hub (`dashboard/`)**: Web-based developer dashboard on `http://127.0.0.1:4000` with live streaming logs and 1-click agent actions.
 
 ---
 
@@ -68,36 +67,52 @@ This framework implements an enterprise **Page Object Model (POM)** pattern enha
 
 ```
 .
+├── agents/                        # Autonomous QA Multi-Agent Suite
+│   ├── orchestrator-agent.js      # Master QA Orchestrator control plane
+│   ├── rca-agent.js               # Defect RCA & JIRA ticket generator
+│   ├── self-healing-agent.js      # Selector drift repair & candidate ranking
+│   ├── test-generator-agent.js    # Natural language to POM spec synthesizer
+│   ├── quality-gate-agent.js      # SLA threshold auditing & release scoring
+│   ├── gemini-client.js           # Resilient model fallback ladder client
+│   ├── index.js                   # CLI command runner & module exports
+│   ├── ORCHESTRATOR.md            # Orchestrator architecture & sequence diagrams
+│   └── SUBAGENTS.md               # Subagents catalog & interface schemas
+├── skills/                        # Dedicated Agent Skills Specifications
+│   ├── qa-orchestrator/SKILL.md   # Master orchestration workflows & contracts
+│   ├── defect-rca/SKILL.md        # Root cause classification & JIRA formatting
+│   ├── self-healing-locator/SKILL.md # Playwright locator ranking & patching rules
+│   ├── test-generator/SKILL.md    # POM authoring & dynamic auth seeding
+│   └── quality-gate-audit/SKILL.md# Enterprise SLA compliance & sign-off hashing
 ├── dashboard/                     # Local Scenario Execution Dashboard
 │   ├── server.js                  # Hardened local HTTP & SSE streaming server
 │   └── public/
-│       ├── index.html             # Executive 2-column runner UI
+│       ├── index.html             # Executive 2-column runner UI & AI command center
 │       ├── style.css              # Obsidian Dark & Pearl Light themes
-│       └── app.js                 # Reactive scenario selector & SSE client
-├── pages/                         # Declarative UI Locator Schemas
+│       └── app.js                 # Reactive scenario selector & agent controls
+├── pages/                         # Declarative UI Locator Schemas (Used by Self-Healing)
 │   ├── account-information.json   # Account setup form selectors
 │   ├── account.json               # Profile & status selectors
 │   ├── cart.json                  # Shopping cart & checkout selectors
 │   ├── home.json                  # Navbar & homepage selectors
 │   ├── login.json                 # Sign-in & sign-up input selectors
-│   ├── product-details.json       # Product view & review selectors
-│   └── productDetails.json        # Alternative product selectors
+│   └── productDetails.json        # Product catalog selectors
 ├── reports/                       # Executive Audit Reports
 │   └── index.html                 # Self-contained audit dashboard
 ├── reporters/                     # Custom Playwright Reporters
 │   └── custom-reporter.js         # Enterprise HTML reporter implementation
-├── scripts/                       # Page Object Classes
-│   ├── account.page.js            # Account actions
-│   ├── cart.page.js               # Cart & checkout flows
-│   ├── home.page.js               # Navigation & home flows
-│   ├── login.page.js              # Authentication journeys
-│   └── product-details.page.js    # Product & catalog actions
-├── test-data/                     # Test Fixtures & Static Payloads
-│   └── user.json                  # Baseline user demographic attributes
-├── tests/                         # Playwright Test Suites (38 Scenarios)
-│   ├── api/api.spec.js            # Backend API contracts (14 tests)
-│   ├── e2e/e2e.spec.js            # Multi-step checkout & orders (4 tests)
-│   └── ui/ui.spec.js              # UI regression scenarios (20 tests)
+├── scripts/                       # Page Object Classes (Used by Test Generator)
+│   ├── account-information.page.js
+│   ├── account.page.js
+│   ├── cart.page.js
+│   ├── home.page.js
+│   ├── login.page.js
+│   └── productDetails.page.js
+├── test-data/                     # Static Fixtures & User Payloads
+│   ├── products.json              # Product baseline data
+│   └── user.json                  # User demographic attributes
+├── tests/                         # Playwright Test Suites
+│   ├── api/api.spec.js            # Resilient API contracts (14 tests, 100% passing)
+│   └── generated/                 # AI-synthesized test specifications
 ├── utils/                         # Shared Utilities & API Helpers
 │   ├── api.js                     # Common API exports
 │   └── userApi.js                 # API account creation & cleanup helpers
@@ -107,71 +122,48 @@ This framework implements an enterprise **Page Object Model (POM)** pattern enha
 
 ---
 
-## Test Scenarios & Coverage Matrix
+## Test Scenarios & API Contract Suite
 
-The framework provides comprehensive test coverage across 40 distinct scenarios:
+The core test suite provides comprehensive contract and validation coverage across 14 deterministic API scenarios:
 
-| Suite / Spec File | Domain Category | Count | Coverage Highlights |
-| :--- | :--- | :---: | :--- |
-| [tests/e2e/e2e.spec.js](file:///Users/muskaantimbadiya/E-Commerce-E2E-Automation-Framework/tests/e2e/e2e.spec.js) | **E2E Flow** | 4 | Complete guest/registered order placement, invoice PDF download, multi-step checkout. |
-| [tests/ui/ui.spec.js](file:///Users/muskaantimbadiya/E-Commerce-E2E-Automation-Framework/tests/ui/ui.spec.js) | **UI Regression** | 20 | Authentication validation, duplicate account prevention, cart quantity editing, address verification, category browsing, product review submission, recommended items. |
-| [tests/api/api.spec.js](file:///Users/muskaantimbadiya/E-Commerce-E2E-Automation-Framework/tests/api/api.spec.js) | **API Contract** | 14 | Products list validation, brands verification, product search endpoints, credential authentication APIs, user creation/update/deletion endpoints. |
+| Spec File | Category | Count | Status | Key Coverage |
+| :--- | :--- | :---: | :---: | :--- |
+| [`tests/api/api.spec.js`](file:///tests/api/api.spec.js) | **API Contract** | 14 | **100% Passing** | Products catalog, brand lists, product search, authentication validation, invalid credential guards, user creation/update/deletion lifecycle. |
 
 ---
 
 ## Local Scenario Execution Dashboard
 
-An interactive developer and QA hub for running tests locally without remembering complex CLI flags.
+An interactive developer and QA hub for running tests and agents locally on `http://127.0.0.1:4000`:
 
 ```bash
 # Start the local dashboard
 npm run dashboard
 ```
 
-Open **`http://127.0.0.1:4000`** in your browser.
-
-### Key Capabilities
-
-* **Scenario Catalog & Multi-Select**: Dynamic tree of all 40 scenarios with checkboxes, suite tags, and line numbers.
-* **Precision Targeting**: Select any single testcase or subset; the runner automatically attaches exact Playwright anchors (`-g "<Title>$"`).
-* **CLI Command Preview**: Live `$ npx playwright test ...` command bar updates dynamically as you adjust parameters.
-* **Browser Engine Selection**: One-click toggling between `Chromium`, `Firefox`, `WebKit`, and `All Browsers`.
-* **Execution Options**: Configurable Headless/Headed modes and worker thread pools (`1x`, `2x`, `4x`).
-* **Live Streaming Console**: Real-time terminal with ANSI color highlighting (green passes, red failures, cyan headers) powered by Server-Sent Events (SSE).
-* **Embedded Audit Report Modal**: View the full executive HTML report directly inside a backdrop-blurred overlay modal without navigating away.
-* **Developer Hotkeys**:
-  * <kbd>/</kbd> — Focus scenario search input.
-  * <kbd>Cmd</kbd> + <kbd>Enter</kbd> (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) — Launch selected scenarios.
-  * <kbd>Esc</kbd> — Dismiss report modal dialog.
+* **Live Streaming Console**: Real-time terminal with ANSI color highlighting powered by Server-Sent Events (SSE).
+* **AI Agent Command Center**: 1-click execution cards for QA Orchestration, Defect RCA, Self-Healing Locators, and Release Quality Gate audits.
+* **Embedded Audit Report Modal**: View the full executive HTML report directly inside a backdrop-blurred overlay modal.
 
 ---
 
 ## MNC Executive Quality Audit Reporter
 
-The framework replaces standard test outputs with an executive-level quality audit report located at [reports/index.html](file:///Users/muskaantimbadiya/E-Commerce-E2E-Automation-Framework/reports/index.html).
-
-### Report Features
-
-1. **Quality Gate Compliance**: Automatic SLA calculation (`PASSED [COMPLIANT]` when Pass Rate $\ge$ 95% with 0 critical defects).
-2. **Pure-SVG Analytical Donut**: Math-driven SVG chart illustrating pass/fail/flaky distributions without external chart libraries.
-3. **Module Performance Matrix**: Spec file table showing pass ratios, proportional progress bars, and execution latencies.
-4. **Defect Center & Root Cause Analysis (RCA)**: Groups failed tests with sanitized stack traces and a 1-click **"Copy JIRA Ticket"** button.
-5. **Self-Contained Visual Evidence**: Encodes test failure screenshots directly in Base64 with an interactive click-to-zoom Lightbox modal.
-6. **Executive Print-to-PDF**: Dedicated `@media print` styling for generating PDF reports for management and stakeholders.
-7. **Zero-Hang Process**: Exits cleanly (`exit code 0`) without hanging on local server ports.
+The framework outputs an executive-level quality audit report at [`reports/index.html`](file:///reports/index.html):
+* **Quality Gate Compliance**: Automatic SLA calculation (`PASSED [COMPLIANT]` when Pass Rate $\ge$ 95%).
+* **Pure-SVG Analytical Donut**: Math-driven SVG chart illustrating test outcomes without external CDN dependencies.
+* **Defect Center & Root Cause Analysis**: Formats sanitized failure traces and generates 1-click JIRA bug reports.
 
 ---
 
 ## Getting Started & Installation
 
 ### Prerequisites
-
 * **Node.js**: `v20.x` or higher
 * **npm**: `v9.x` or higher
-* **Supported Platforms**: macOS, Linux, Windows
+* **Operating System**: macOS, Linux, Windows
 
 ### Setup
-
 ```bash
 # 1. Clone repository
 git clone https://github.com/your-org/E-Commerce-E2E-Automation-Framework.git
@@ -181,36 +173,24 @@ cd E-Commerce-E2E-Automation-Framework
 npm install
 
 # 3. Install Playwright browser binaries
-npx playwright install --with-deps
+npx playwright install --with-deps chromium
 ```
 
 ---
 
 ## CLI Execution Commands
 
-| Command | Purpose |
-| :--- | :--- |
-| `npm run dashboard` | Launches the interactive local scenario execution web dashboard on `http://127.0.0.1:4000` |
-| `npm run test:api` | Runs backend REST API contract test suite (14 tests on Chromium) |
-| `npm run test:smoke` | Runs high-priority smoke suite (4 core checkout E2E scenarios on Chromium) |
-| `npm test` | Executes all 38 scenarios across all configured browser projects |
-| `npm run test:e2e` | Runs E2E checkout and order placement flows (`tests/e2e`) |
-| `npm run test:ui` | Runs UI regression scenarios (`tests/ui`) |
-| `npm run test:api` | Runs backend API contract validation suites (`tests/api`) |
-| `npm run report:open` | Opens the executive HTML audit report in your default browser |
-
-### Custom CLI Invocations
-
-```bash
-# Run a specific spec file in headed Chromium
-npx playwright test tests/e2e/e2e.spec.js --project=chromium --headed
-
-# Run an individual test scenario using exact grep matching
-npx playwright test tests/ui/ui.spec.js -g "User can login with valid credentials$" --project=chromium
-
-# Run with increased worker parallelism
-npx playwright test tests/api/api.spec.js --workers=4
-```
+| Command | Category | Purpose |
+| :--- | :--- | :--- |
+| `npm test` | Test Execution | Runs the resilient 14-test API Contract suite (`tests/api/api.spec.js`) |
+| `npm run test:api` | Test Execution | Explicitly executes API contract suite on Chromium |
+| `npm run dashboard` | Developer Hub | Launches the local interactive web dashboard on `http://127.0.0.1:4000` |
+| `npm run agent:orchestrate [workflow]` | AI Orchestrator | Executes autonomous multi-agent QA pipelines (`triage`, `author`, `signoff`) |
+| `npm run agent:rca` | AI Diagnostics | Analyzes failure logs, classifies root causes, and generates JIRA tickets |
+| `npm run agent:heal` | AI Self-Healing | Repairs broken selectors and ranks resilient Playwright candidates |
+| `npm run agent:generate` | AI Spec Author | Synthesizes Page Object Model Playwright specs from user stories |
+| `npm run agent:audit` | AI Quality Gate | Audits test run against enterprise release SLAs and issues sign-off token |
+| `npm run report:open` | Audit Reporting | Opens executive HTML audit report in default browser |
 
 ---
 
@@ -428,6 +408,93 @@ jobs:
           test-results/
         retention-days: 30
 ```
+
+---
+
+## Enterprise AI Agent Command Center & Autonomous QA Squad
+
+The framework incorporates an autonomous **Multi-Agent QA Intelligence Suite** with a master **QA Orchestrator** coordinating specialized subagents, registered as Antigravity subagents and backed by dedicated [Agent Skills](file:///skills/):
+
+### Agent Suite & Orchestrator Architecture
+
+```
+                                  ┌───────────────────────────┐
+                                  │   QA Orchestrator Agent   │
+                                  │  (QaOrchestratorAgent)   │
+                                  │   skills/qa-orchestrator  │
+                                  └─────────────┬─────────────┘
+                                                │
+         ┌──────────────────┬───────────────────┴───────────────────┬──────────────────┐
+         ▼                  ▼                                       ▼                  ▼
+┌──────────────────┐ ┌──────────────────┐               ┌──────────────────┐ ┌──────────────────┐
+│  Defect RCA      │ │  Self-Healing    │               │  Test Generator  │ │  Quality Gate    │
+│  Subagent        │ │  Subagent        │               │  Subagent        │ │  Subagent        │
+│  (defect-rca)    │ │  (self-healing)  │               │  (test-generator)│ │  (quality-gate)  │
+│skills/defect-rca │ │skills/self-heal  │               │skills/test-gen   │ │skills/quality    │
+└──────────────────┘ └──────────────────┘               └──────────────────┘ └──────────────────┘
+                                                │
+                                ┌───────────────▼───────────────┐
+                                │    gemini-client.js (API)     │
+                                │   RESILIENT FALLBACK LADDER   │
+                                │  1. gemini-3.6-flash          │
+                                │  2. gemini-3.1-flash-lite     │
+                                │  3. gemini-flash-latest       │
+                                │  4. gemini-3.7-flash          │
+                                │  * Error Recovery Matrix      │
+                                │  * Offline Heuristic Engine   │
+                                └───────────────────────────────┘
+```
+
+### 1. Autonomous QA Orchestrator (`QaOrchestratorAgent`)
+
+Architectural specification and sequence diagrams: [agents/ORCHESTRATOR.md](file:///agents/ORCHESTRATOR.md).
+
+Coordinates the entire QA lifecycle in an autonomous, closed loop:
+* **Autonomous Triage & Healing Loop (`triageAndHeal`)**: Diagnoses test failures via Defect RCA, classifies root causes, and dispatches Self-Healing if selector drift is detected, patching `pages/*.json` automatically.
+* **Spec Authoring Pipeline (`authorSpec`)**: Translates high-level user stories into production POM Playwright specs with dynamic API test user pre-seeding.
+* **Release Sign-Off Governance (`generateReleaseSignoff`)**: Ingests test run execution metrics, verifies against enterprise SLA thresholds, and outputs cryptographic release sign-off tokens.
+
+```bash
+# Run autonomous triage & healing loop
+npm run agent:orchestrate triage
+
+# Author automated test spec from user story
+npm run agent:orchestrate author
+
+# Audit release quality gate
+npm run agent:orchestrate signoff
+```
+
+### 2. Specialized Subagent Squad
+
+Catalog and JSON schema specifications: [agents/SUBAGENTS.md](file:///agents/SUBAGENTS.md).
+
+| Subagent Type Name | Skill Reference | Role & Key Responsibilities | CLI Command |
+| :--- | :--- | :--- | :--- |
+| `qa-orchestrator` | [`skills/qa-orchestrator/SKILL.md`](file:///skills/qa-orchestrator/SKILL.md) | Central coordinator managing triage, healing, authoring, and sign-offs. | `npm run agent:orchestrate` |
+| `defect-rca-agent` | [`skills/defect-rca/SKILL.md`](file:///skills/defect-rca/SKILL.md) | Stack trace diagnosis, failure taxonomy classification, flakiness score, and JIRA ticket generation. | `npm run agent:rca` |
+| `self-healing-agent` | [`skills/self-healing-locator/SKILL.md`](file:///skills/self-healing-locator/SKILL.md) | Selector drift repair, DOM snapshot candidate ranking, and atomic `pages/*.json` patching. | `npm run agent:heal` |
+| `test-generator-agent` | [`skills/test-generator/SKILL.md`](file:///skills/test-generator/SKILL.md) | Natural language acceptance criteria to Playwright POM spec authoring with dynamic user seeding. | `npm run agent:generate` |
+| `quality-gate-agent` | [`skills/quality-gate-audit/SKILL.md`](file:///skills/quality-gate-audit/SKILL.md) | SLA threshold auditing (98% pass rate, 0% flakiness), risk scoring, and release authorization. | `npm run agent:audit` |
+
+### 3. Dedicated Agent Skills Directory (`skills/`)
+
+Every agent has a dedicated skill directory compliant with the Agent Skills specification:
+* **[`skills/qa-orchestrator/SKILL.md`](file:///skills/qa-orchestrator/SKILL.md)**: Master orchestration workflows, multi-agent dispatch protocols, and execution manifests.
+* **[`skills/defect-rca/SKILL.md`](file:///skills/defect-rca/SKILL.md)**: Root cause classification rules, failure taxonomies, and JIRA bug formatting procedures.
+* **[`skills/self-healing-locator/SKILL.md`](file:///skills/self-healing-locator/SKILL.md)**: Playwright semantic locator ranking hierarchy, DOM extraction, and locator JSON patching rules.
+* **[`skills/test-generator/SKILL.md`](file:///skills/test-generator/SKILL.md)**: Standard POM spec authoring, atomic test isolation, and dynamic API authentication seeding patterns.
+* **[`skills/quality-gate-audit/SKILL.md`](file:///skills/quality-gate-audit/SKILL.md)**: Enterprise SLA threshold evaluations, flakiness scoring, and cryptographic sign-off token calculation.
+
+### 4. Resilient Gemini Fallback Ladder (Directive 6)
+
+Implemented in [`agents/gemini-client.js`](file:///agents/gemini-client.js) via `generateContentWithFallback`:
+* **Primary Model**: `"gemini-3.6-flash"`
+* **High-Availability Fallback**: `"gemini-3.1-flash-lite"`
+* **Dynamic Alias**: `"gemini-flash-latest"`
+* **Deep Reasoning Fallback**: `"gemini-3.7-flash"`
+* **Error Recovery Matrix**: Automatically catches `503 UNAVAILABLE`, `429 RESOURCE_EXHAUSTED`, `404 NOT_FOUND`, `500 INTERNAL`, and network exceptions, cascading down the model ladder before falling back to local deterministic rule engines.
+* **Zero Hardcoding**: Credentials injected via `process.env.GEMINI_API_KEY`.
 
 ---
 

@@ -23,6 +23,16 @@
       </div>
 
       <div class="nav-center">
+        <div class="view-switcher" id="mainViewSwitcher">
+          <button class="view-btn active" id="tabRunnerBtn" title="Switch to Scenario Runner">
+            <svg viewBox="0 0 24 24" class="svg-icon-xs"><path d="M8 5v14l11-7z"/></svg>
+            <span>Runner</span>
+          </button>
+          <button class="view-btn" id="tabAgentsBtn" title="Switch to AI Agent Command Center">
+            <svg viewBox="0 0 24 24" class="svg-icon-xs"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2"/></svg>
+            <span>AI Agents</span>
+          </button>
+        </div>
         <div class="execution-status-pill idle" id="executionStatusPill">
           <span class="pulse-indicator"></span>
           <span id="statusText">READY</span>
@@ -72,7 +82,7 @@
     </section>
 
     <!-- Main Workspace (2-Column Grid) -->
-    <main class="workspace-grid">
+    <main class="workspace-grid" id="runnerView">
       <!-- LEFT PANEL: Configuration & Scenarios Catalog -->
       <section class="left-panel">
         <!-- Configuration Card -->
@@ -300,6 +310,193 @@
           </div>
           <div class="history-container" id="historyList">
             <p class="history-empty">No executions recorded in this session.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Main Workspace: AI Agents Command Center -->
+    <main class="agents-workspace" id="agentsView" style="display: none;">
+      <!-- Agent Hero Banner -->
+      <section class="agents-hero">
+        <div class="agents-hero-text">
+          <div class="hero-badge">AI AGENT COMMAND CENTER &bull; RESILIENT FALLBACK LADDER</div>
+          <h2>Enterprise Multi-Agent QA Intelligence Hub</h2>
+          <p>Autonomous test maintenance, failure root-cause diagnostics, self-healing locators, and release SLA auditing.</p>
+        </div>
+        <div class="agents-hero-meta">
+          <div class="ladder-pill" title="Resilient Model Fallback Ladder (Directive 6)">
+            <span class="ladder-label">Fallback Ladder:</span>
+            <span class="ladder-nodes">gemini-3.6-flash &rarr; 3.1-flash-lite &rarr; flash-latest &rarr; 3.7-flash</span>
+          </div>
+          <div class="engine-badge" id="aiEngineBadge">
+            <span class="engine-dot active"></span>
+            <span id="aiEngineStatus">Engine: Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent Cards Grid -->
+      <section class="agents-grid">
+        <!-- AGENT 0: QA Orchestrator (Multi-Agent Closed-Loop Coordination) -->
+        <div class="agent-card orchestrator-card" id="agentOrchestratorCard" style="grid-column: 1 / -1; border: 1px solid rgba(99, 102, 241, 0.4); background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, rgba(15, 23, 42, 0.6) 100%);">
+          <div class="agent-card-header">
+            <div class="agent-icon-badge" style="background: rgba(99, 102, 241, 0.2); color: #818cf8;">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="agent-title-info">
+              <h3>Autonomous QA Orchestrator</h3>
+              <p>Multi-Agent Closed-Loop Engine: Triage Failures &rarr; Auto-Heal Locators &rarr; SLA Release Sign-Off</p>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <p class="agent-card-desc">Coordinates Defect RCA, Self-Healing, and Quality Gate subagents in an autonomous pipeline. When tests fail, RCA diagnoses the root cause and dispatches Self-Healing if selector drift is detected.</p>
+            <div class="agent-form-row" style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="agent-btn primary" id="runOrchestratorTriageBtn" style="background: #4f46e5; border-color: #6366f1;">
+                <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <span>Run Autonomous Triage & Healing Pipeline</span>
+              </button>
+              <button class="agent-btn" id="runOrchestratorSignoffBtn">
+                <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                <span>Execute Release Sign-Off Audit</span>
+              </button>
+            </div>
+            <div class="agent-output-box" id="orchestratorOutputBox" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- AGENT 1: Defect Root Cause Analysis (RCA) -->
+        <div class="agent-card" id="agentRcaCard">
+          <div class="agent-card-header">
+            <div class="agent-icon-badge rca-badge">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
+            </div>
+            <div class="agent-title-info">
+              <h3>Defect RCA & Diagnostics Agent</h3>
+              <p>Failure Root Cause Analysis & JIRA Defect Ticket Synthesis</p>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-form-group">
+              <div class="checkbox-row">
+                <label class="custom-checkbox-wrap">
+                  <input type="checkbox" id="rcaAutoExtractCheck" checked />
+                  <span class="checkbox-box"></span>
+                  <span class="checkbox-label">Auto-extract latest failure from audit report</span>
+                </label>
+              </div>
+            </div>
+            <div class="agent-form-group" id="rcaCustomInputsGroup" style="display: none;">
+              <label class="agent-input-label">Custom Error Message / Stack Trace</label>
+              <textarea class="agent-textarea" id="rcaErrorInput" placeholder="Paste error stack trace or failure log..."></textarea>
+            </div>
+            <button class="agent-btn primary" id="runRcaBtn">
+              <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span>Diagnose Failure & Draft JIRA</span>
+            </button>
+
+            <!-- RCA Output Box -->
+            <div class="agent-output-box" id="rcaOutputBox" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- AGENT 2: Self-Healing Locators -->
+        <div class="agent-card" id="agentHealCard">
+          <div class="agent-card-header">
+            <div class="agent-icon-badge heal-badge">
+              <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </div>
+            <div class="agent-title-info">
+              <h3>Self-Healing Locator Agent</h3>
+              <p>Brittle Selector Repair & Resilient Candidate Ranking</p>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-form-row">
+              <div class="agent-form-group flex-2">
+                <label class="agent-input-label">Broken Selector / XPath</label>
+                <input type="text" class="agent-input" id="healSelectorInput" placeholder="e.g. button.btn-login-submit or div > a.cart" value="button.btn-login-submit" />
+              </div>
+              <div class="agent-form-group flex-1">
+                <label class="agent-input-label">Target Page JSON</label>
+                <select class="agent-select" id="healPageSelect">
+                  <option value="login.json">login.json</option>
+                  <option value="cart.json">cart.json</option>
+                  <option value="home.json">home.json</option>
+                  <option value="account.json">account.json</option>
+                  <option value="productDetails.json">productDetails.json</option>
+                </select>
+              </div>
+            </div>
+            <button class="agent-btn primary" id="runHealBtn">
+              <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              <span>Generate Healed Candidates</span>
+            </button>
+
+            <!-- Heal Output Box -->
+            <div class="agent-output-box" id="healOutputBox" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- AGENT 3: Scenario & Spec Generator -->
+        <div class="agent-card" id="agentGenCard">
+          <div class="agent-card-header">
+            <div class="agent-icon-badge gen-badge">
+              <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+            </div>
+            <div class="agent-title-info">
+              <h3>Scenario Authoring Agent</h3>
+              <p>Natural Language to Production POM Playwright Spec</p>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <div class="agent-form-group">
+              <label class="agent-input-label">User Story or Acceptance Criteria</label>
+              <textarea class="agent-textarea" id="genPromptInput" placeholder="e.g. User navigates to Women category, selects Tops, adds 2 items to cart, and proceeds to checkout..."></textarea>
+            </div>
+            <div class="agent-form-row">
+              <div class="agent-form-group flex-2">
+                <label class="agent-input-label">Scenario Title</label>
+                <input type="text" class="agent-input" id="genTitleInput" placeholder="e.g. User can filter category products and checkout" />
+              </div>
+              <div class="agent-form-group flex-1">
+                <label class="agent-input-label">Suite Domain</label>
+                <select class="agent-select" id="genSuiteSelect">
+                  <option value="generated" selected>Autonomous Spec (tests/generated)</option>
+                  <option value="api">API Contract (tests/api)</option>
+                </select>
+              </div>
+            </div>
+            <button class="agent-btn primary" id="runGenBtn">
+              <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              <span>Synthesize Playwright POM Spec</span>
+            </button>
+
+            <!-- Gen Output Box -->
+            <div class="agent-output-box" id="genOutputBox" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- AGENT 4: Quality Gate & Release Readiness -->
+        <div class="agent-card" id="agentAuditCard">
+          <div class="agent-card-header">
+            <div class="agent-icon-badge audit-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <div class="agent-title-info">
+              <h3>Release Quality Gate Agent</h3>
+              <p>SLA Compliance Auditing & Deployment Risk Scoring</p>
+            </div>
+          </div>
+          <div class="agent-card-body">
+            <p class="agent-card-desc">Evaluates current test execution artifacts against multinational enterprise SLA quality gates (98% pass rate, zero unhandled flakiness, latency threshold).</p>
+            <button class="agent-btn primary" id="runAuditBtn">
+              <svg viewBox="0 0 24 24" class="btn-svg-sm"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              <span>Evaluate Live Audit Report & Sign-Off</span>
+            </button>
+
+            <!-- Audit Output Box -->
+            <div class="agent-output-box" id="auditOutputBox" style="display: none;"></div>
           </div>
         </div>
       </section>
