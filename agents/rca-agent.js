@@ -153,7 +153,13 @@ ${stackTrace}
 
     const errLower = (errorMessage + ' ' + stackTrace).toLowerCase();
 
-    if (errLower.includes('net::err_name_not_resolved') || errLower.includes('timeout') || errLower.includes('econnrefused')) {
+    if (errLower.includes('unexpected token \'<\'') || errLower.includes('<!doctype') || errLower.includes('is not valid json')) {
+      category = 'API_GATEWAY_INTERCEPTION';
+      confidence = 96;
+      summary = 'Backend API returned an HTML document (Cloudflare / WAF challenge or 503/502 Gateway page) instead of valid JSON.';
+      remediation = 'Inject realistic browser headers (User-Agent, Accept) into HTTP context and configure automated HTML payload detection with exponential backoff retries.';
+      severity = 'CRITICAL';
+    } else if (errLower.includes('net::err_name_not_resolved') || errLower.includes('timeout') || errLower.includes('econnrefused')) {
       category = 'ENVIRONMENT_TIMEOUT';
       confidence = 95;
       summary = 'Network or connection timeout encountered while reaching endpoint.';

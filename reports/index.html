@@ -1038,9 +1038,9 @@
           <div class="sub-meta">
             <span>Environment: <strong>CI/CD STAGING</strong></span>
             <span>&bull;</span>
-            <span>Audit Date: <strong>Mon, 30 Nov 2026 07:56:34 GMT</strong></span>
+            <span>Audit Date: <strong>Mon, 30 Nov 2026 11:25:02 GMT</strong></span>
             <span>&bull;</span>
-            <span>Suite Runtime: <strong>14.2s</strong></span>
+            <span>Suite Runtime: <strong>11.7s</strong></span>
           </div>
         </div>
       </div>
@@ -1158,8 +1158,8 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-title">Total Duration</div>
-            <div class="kpi-num" style="font-size: 22px;">14.2s</div>
-            <div class="kpi-caption">Avg: 1.0s/test</div>
+            <div class="kpi-num" style="font-size: 22px;">11.7s</div>
+            <div class="kpi-caption">Avg: 839ms/test</div>
           </div>
         </div>
       </div>
@@ -1208,7 +1208,7 @@
                   <span style="font-size: 11px; font-weight: 700;">100%</span>
                 </div>
               </td>
-              <td style="font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;">13.6s</td>
+              <td style="font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;">11.1s</td>
             </tr>
           </tbody>
         </table>
@@ -1257,7 +1257,7 @@
           
           
           
-          <span style="color: var(--text-dim); font-size: 11px;">(13.6s)</span>
+          <span style="color: var(--text-dim); font-size: 11px;">(11.1s)</span>
         </div>
       </div>
       <div class="test-nodes-list">
@@ -1265,20 +1265,350 @@
     <div class="test-node "
          data-status="passed"
          data-browser="chromium"
-         data-title="GET all products list"
+         data-title="Post to create account API with valid credentials"
          data-file="tests/api/api.spec.js"
          data-error="">
       <div class="test-header-bar">
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">GET all products list</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Post to create account API with valid credentials</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">2.4s</span>
+          <span class="latency-chip">818ms</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">36ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">POST</span>
+                <span class="step-dur">810ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">1ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">7ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Verify login API with valid credentials"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Verify login API with valid credentials</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">1.2s</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">7ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">POST</span>
+                <span class="step-dur">1.2s</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Verify login API without Password"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Verify login API without Password</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">474ms</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">POST</span>
+                <span class="step-dur">471ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Delete to verify login API"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Delete to verify login API</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">1.1s</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (5 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">DELETE</span>
+                <span class="step-dur">1.1s</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toContain&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">6ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Post to verify login API with invalid credentials"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Post to verify login API with invalid credentials</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">433ms</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">POST</span>
+                <span class="step-dur">431ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">1ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">5ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Get User details by email"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Get User details by email</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">388ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1295,17 +1625,223 @@
             
               <li class="timeline-step ">
                 <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">35ms</span>
+                <span class="step-dur">6ms</span>
               </li>
 
               <li class="timeline-step ">
                 <span class="step-desc">GET</span>
-                <span class="step-dur">2.4s</span>
+                <span class="step-dur">384ms</span>
               </li>
 
               <li class="timeline-step ">
                 <span class="step-desc">Expect &quot;toBe&quot;</span>
                 <span class="step-dur">1ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBeDefined&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">5ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Put to update user account"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Put to update user account</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">581ms</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">PUT</span>
+                <span class="step-dur">578ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">5ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="Delete an account with valid credentials"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › User Account Lifecycle APIs</span>
+            <span class="test-title-text">Delete an account with valid credentials</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">557ms</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">4ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">DELETE</span>
+                <span class="step-dur">553ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">1ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">After Hooks</span>
+                <span class="step-dur">14ms</span>
+              </li>
+          </ul>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <div class="test-node "
+         data-status="passed"
+         data-browser="chromium"
+         data-title="GET all products list"
+         data-file="tests/api/api.spec.js"
+         data-error="">
+      <div class="test-header-bar">
+        <div class="test-info-cell">
+          <div class="test-status-indicator passed"></div>
+          <div class="test-title-col">
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
+            <span class="test-title-text">GET all products list</span>
+          </div>
+        </div>
+        <div class="test-badges-col">
+          <span class="browser-chip">chromium</span>
+          <span class="latency-chip">2.3s</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24">
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="test-drawer">
+        
+
+        
+        <div style="margin-top: 14px;">
+          <div class="timeline-title">Scenario Execution Timeline (7 Steps)</div>
+          <ul class="timeline-flow">
+            
+              <li class="timeline-step ">
+                <span class="step-desc">Before Hooks</span>
+                <span class="step-dur">12ms</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">GET</span>
+                <span class="step-dur">2.3s</span>
+              </li>
+
+              <li class="timeline-step ">
+                <span class="step-desc">Expect &quot;toBe&quot;</span>
+                <span class="step-dur">0ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1325,7 +1861,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">After Hooks</span>
-                <span class="step-dur">6ms</span>
+                <span class="step-dur">7ms</span>
               </li>
           </ul>
         </div>
@@ -1344,13 +1880,13 @@
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
             <span class="test-title-text">Post all products list</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">359ms</span>
+          <span class="latency-chip">829ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1367,12 +1903,12 @@
             
               <li class="timeline-step ">
                 <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">7ms</span>
+                <span class="step-dur">5ms</span>
               </li>
 
               <li class="timeline-step ">
                 <span class="step-desc">POST</span>
-                <span class="step-dur">356ms</span>
+                <span class="step-dur">825ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1406,13 +1942,13 @@
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
             <span class="test-title-text">GET all brands list</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">930ms</span>
+          <span class="latency-chip">656ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1429,12 +1965,12 @@
             
               <li class="timeline-step ">
                 <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">5ms</span>
+                <span class="step-dur">3ms</span>
               </li>
 
               <li class="timeline-step ">
                 <span class="step-desc">GET</span>
-                <span class="step-dur">926ms</span>
+                <span class="step-dur">652ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1459,7 +1995,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">After Hooks</span>
-                <span class="step-dur">8ms</span>
+                <span class="step-dur">6ms</span>
               </li>
           </ul>
         </div>
@@ -1478,13 +2014,13 @@
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
             <span class="test-title-text">Put all brands list</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">1.3s</span>
+          <span class="latency-chip">703ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1501,12 +2037,12 @@
             
               <li class="timeline-step ">
                 <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">4ms</span>
+                <span class="step-dur">5ms</span>
               </li>
 
               <li class="timeline-step ">
                 <span class="step-desc">PUT</span>
-                <span class="step-dur">1.3s</span>
+                <span class="step-dur">701ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1540,13 +2076,13 @@
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
             <span class="test-title-text">Post to search products</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">1.1s</span>
+          <span class="latency-chip">694ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1568,7 +2104,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">POST</span>
-                <span class="step-dur">1.1s</span>
+                <span class="step-dur">690ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1593,7 +2129,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">After Hooks</span>
-                <span class="step-dur">5ms</span>
+                <span class="step-dur">4ms</span>
               </li>
           </ul>
         </div>
@@ -1612,13 +2148,13 @@
         <div class="test-info-cell">
           <div class="test-status-indicator passed"></div>
           <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
+            <span class="test-suite-hierarchy">api/api.spec.js › API Tests › Product &amp; Brand Catalog APIs</span>
             <span class="test-title-text">Post to search products without search term</span>
           </div>
         </div>
         <div class="test-badges-col">
           <span class="browser-chip">chromium</span>
-          <span class="latency-chip">947ms</span>
+          <span class="latency-chip">482ms</span>
           <svg class="chevron-icon" viewBox="0 0 24 24">
             <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
           </svg>
@@ -1640,7 +2176,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">POST</span>
-                <span class="step-dur">945ms</span>
+                <span class="step-dur">478ms</span>
               </li>
 
               <li class="timeline-step ">
@@ -1660,543 +2196,7 @@
 
               <li class="timeline-step ">
                 <span class="step-desc">After Hooks</span>
-                <span class="step-dur">5ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Post to create account API with valid credentials"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Post to create account API with valid credentials</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">1.1s</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">5ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">POST</span>
-                <span class="step-dur">1.1s</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Verify login API with valid credentials"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Verify login API with valid credentials</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">990ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">POST</span>
-                <span class="step-dur">986ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">1ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Verify login API without Password"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Verify login API without Password</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">999ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">POST</span>
-                <span class="step-dur">994ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">7ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Delete to verify login API"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Delete to verify login API</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">460ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (5 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">DELETE</span>
-                <span class="step-dur">457ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toContain&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">5ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Post to verify login API with invalid credentials"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Post to verify login API with invalid credentials</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">658ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">POST</span>
-                <span class="step-dur">656ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">5ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Get User details by email"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Get User details by email</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">924ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (7 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">4ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">GET</span>
-                <span class="step-dur">921ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBeDefined&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">6ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Put to update user account"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Put to update user account</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">744ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">5ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">PUT</span>
-                <span class="step-dur">741ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">7ms</span>
-              </li>
-          </ul>
-        </div>
-
-        
-      </div>
-    </div>
-
-    <div class="test-node "
-         data-status="passed"
-         data-browser="chromium"
-         data-title="Delete an account with valid credentials"
-         data-file="tests/api/api.spec.js"
-         data-error="">
-      <div class="test-header-bar">
-        <div class="test-info-cell">
-          <div class="test-status-indicator passed"></div>
-          <div class="test-title-col">
-            <span class="test-suite-hierarchy">api/api.spec.js › API Tests</span>
-            <span class="test-title-text">Delete an account with valid credentials</span>
-          </div>
-        </div>
-        <div class="test-badges-col">
-          <span class="browser-chip">chromium</span>
-          <span class="latency-chip">677ms</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24">
-            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="test-drawer">
-        
-
-        
-        <div style="margin-top: 14px;">
-          <div class="timeline-title">Scenario Execution Timeline (6 Steps)</div>
-          <ul class="timeline-flow">
-            
-              <li class="timeline-step ">
-                <span class="step-desc">Before Hooks</span>
-                <span class="step-dur">11ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">DELETE</span>
-                <span class="step-dur">674ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">Expect &quot;toBe&quot;</span>
-                <span class="step-dur">0ms</span>
-              </li>
-
-              <li class="timeline-step ">
-                <span class="step-desc">After Hooks</span>
-                <span class="step-dur">17ms</span>
+                <span class="step-dur">16ms</span>
               </li>
           </ul>
         </div>
